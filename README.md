@@ -126,7 +126,7 @@ Prefer crafting prompts before pasting? Open the extension popup for a clean wor
 
 ### 1. Download the Extension
 ```bash
-git clone [https://github.com/anantm-1258/PromptCraft.git](https://github.com/anantm-1258/PromptCraft.git)
+git clone https://github.com/anantm-1258/PromptCraft.git
 ```
 > [!TIP]
 > You can also click **Code → Download ZIP** at the top of this page and extract it to a permanent folder.
