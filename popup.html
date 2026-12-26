@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PromptCraft</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Top Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" fill="currentColor" />
+          </svg>
+        </div>
+        <span class="brand-name">PromptCraft</span>
+      </div>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="theme-toggle-btn"
+          class="icon-btn"
+          title="Toggle dark/light theme"
+          aria-label="Toggle dark/light theme"
+        >
+          <!-- Sun icon (shown in dark mode) -->
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          id="settings-toggle-btn"
+          class="icon-btn"
+          title="Settings"
+          aria-label="Toggle settings"
+          aria-expanded="false"
+        >
+          <svg class="icon-gear" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Enhancer View -->
+    <main id="main-view" class="view">
+      <div id="api-key-banner" class="banner banner-warning hidden" role="alert">
+        <span>Add your Google AI Studio API key to get started.</span>
+        <button type="button" id="banner-open-settings" class="banner-link">Open Settings</button>
+      </div>
+
+      <section class="field-group">
+        <div class="field-header">
+          <label for="prompt-input" class="field-label">Your Rough Prompt</label>
+          <span id="char-count" class="char-count">0 chars</span>
+        </div>
+        <textarea
+          id="prompt-input"
+          class="prompt-textarea"
+          rows="4"
+          placeholder="e.g. write a python script to scrape prices and save to csv..."
+          spellcheck="true"
+        ></textarea>
+      </section>
+
+      <section class="field-group">
+        <span class="field-label">Enhancement Mode</span>
+        <div id="mode-pills" class="mode-pills" role="group" aria-label="Enhancement Mode">
+          <button type="button" class="pill active" data-mode="Balanced" aria-pressed="true">Balanced</button>
+          <button type="button" class="pill" data-mode="Detailed" aria-pressed="false">Detailed</button>
+          <button type="button" class="pill" data-mode="Coding" aria-pressed="false">Coding</button>
+          <button type="button" class="pill" data-mode="Concise" aria-pressed="false">Concise</button>
+        </div>
+      </section>
+
+      <button type="button" id="enhance-btn" class="primary-btn">
+        <span class="btn-label">✨ Enhance Prompt</span>
+        <span class="btn-spinner hidden" aria-hidden="true"></span>
+      </button>
+
+      <div id="error-box" class="banner banner-error hidden" role="alert"></div>
+
+      <section id="result-card" class="result-card hidden" aria-live="polite">
+        <div class="result-header">
+          <div class="result-title-wrap">
+            <span class="result-title">Enhanced Prompt</span>
+            <span id="result-mode-badge" class="mode-badge">Balanced</span>
+          </div>
+          <button type="button" id="copy-btn" class="copy-btn" title="Copy enhanced prompt">
+            <svg class="copy-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+            </svg>
+            <span id="copy-btn-text">Copy</span>
+          </button>
+        </div>
+        <div id="result-output" class="result-output" tabindex="0"></div>
+      </section>
+    </main>
+
+    <!-- Settings View -->
+    <section id="settings-view" class="view hidden" aria-label="Settings">
+      <div class="settings-header">
+        <h2 class="settings-title">Settings</h2>
+        <button type="button" id="back-to-main-btn" class="text-btn">← Back</button>
+      </div>
+
+      <div class="field-group">
+        <div class="field-header">
+          <label for="api-key-input" class="field-label">Google AI Studio API Key</label>
+          <a
+            href="https://aistudio.google.com/apikey"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="external-link"
+          >Get free key ↗</a>
+        </div>
+        <div class="input-with-action">
+          <input
+            type="password"
+            id="api-key-input"
+            class="text-input"
+            placeholder="AIza..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button
+            type="button"
+            id="toggle-key-visibility"
+            class="input-action-btn"
+            aria-label="Show API key"
+            title="Show/Hide API key"
+          >Show</button>
+        </div>
+        <p class="field-hint">Stored locally in your browser via Chrome storage. Never shared externally.</p>
+      </div>
+
+      <div class="field-group">
+        <label for="model-select" class="field-label">Gemini Model</label>
+        <select id="model-select" class="select-input">
+          <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Fast &amp; Free Tier)</option>
+          <option value="gemini-3.8-flash">gemini-3.8-flash (Balanced &amp; Free Tier)</option>
+          <option value="gemini-helium">gemini-helium (Gemini 4 Fast &amp; Free Tier)</option>
+          <option value="gemini-4-hydrogen">gemini-4-hydrogen (Gemini 4 &amp; Free Tier)</option>
+          <option value="custom">Custom model ID…</option>
+        </select>
+        <input
+          type="text"
+          id="custom-model-input"
+          class="text-input custom-model-input hidden"
+          placeholder="e.g. gemini-3.5-flash-lite"
+          autocomplete="off"
+          spellcheck="false"
+        />
+      </div>
+
+      <div class="toggle-row">
+        <div class="toggle-text">
+          <span class="toggle-label">Inline Chat Button</span>
+          <span class="toggle-desc">Show the ✨ Enhance button inside AI chat boxes</span>
+        </div>
+        <label class="switch" aria-label="Enable inline chat button">
+          <input type="checkbox" id="inline-toggle" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="settings-footer">
+        <button type="button" id="save-settings-btn" class="primary-btn">Save Settings</button>
+        <div id="save-status" class="save-status hidden" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

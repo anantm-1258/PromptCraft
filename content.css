@@ -1,0 +1,44 @@
+/* Isolated host-level styles for PromptCraft Shadow DOM containers.
+   All visual UI styling lives inside each component's Shadow DOM. */
+
+.promptcraft-inline-host {
+  all: initial;
+  display: inline-flex !important;
+  align-items: center !important;
+  vertical-align: middle !important;
+  margin: 0 4px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  position: relative !important;
+  z-index: 20 !important;
+  flex-shrink: 0 !important;
+}
+
+#promptcraft-floating-host {
+  all: initial;
+  display: block !important;
+  position: fixed !important;
+  z-index: 2147483640 !important;
+  pointer-events: none !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+#promptcraft-toast-host {
+  all: initial;
+  display: block !important;
+  position: fixed !important;
+  z-index: 2147483647 !important;
+  bottom: 24px !important;
+  right: 24px !important;
+  pointer-events: none !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
