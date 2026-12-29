@@ -16,6 +16,11 @@
   <a href="https://developer.chrome.com/docs/extensions/develop/migrate/what-is-mv3">
     <img src="https://img.shields.io/badge/Chrome-Manifest%20V3-4F46E5?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Chrome Manifest V3" />
   </a>
+
+  <a href="https://addons.mozilla.org/en-GB/firefox/addon/promptcraft/">
+  <img src="https://img.shields.io/badge/Firefox-Add--on-FF7139?style=for-the-badge&logo=firefox&logoColor=white" alt="Firefox Add-on" />
+</a>
+
   <a href="https://aistudio.google.com/apikey">
     <img src="https://img.shields.io/badge/Google%20AI%20Studio-Gemini%20API-7C3AED?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Gemini API" />
   </a>
@@ -127,6 +132,9 @@ Prefer crafting prompts before pasting? Open the extension popup for a clean wor
 ---
 
 ## 📦 Quick Start
+### 🦊 Firefox
+Install directly from [Firefox Add-ons](https://addons.mozilla.org/en-GB/firefox/addon/promptcraft/).
+
 
 ### 1. Download the Extension
 ```bash
